@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructora Scheker Domínguez | Encofrados, Andamios y Acero de Alto Estándar</title>
+    <meta name="description" content="Sitio oficial de Constructora Scheker Domínguez. Especialistas en servicios de encofrados, andamios y acero. Calidad, eficiencia y seguridad industrial en cada proyecto.">
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f172a; /* Azul Marino Industrial */
+            --secondary: #334155; /* Gris Acero Oscuro */
+            --accent: #f59e0b; /* Amarillo/Naranja Seguridad */
+            --accent-hover: #d97706;
+            --white: #ffffff;
+            --bg-light: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* --- UI Components --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.98);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)), 
+                        url('https://i.postimg.cc/25gDRngH/1.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            text-wrap: balance;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* --- About --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        /* --- Services --- */
+        .services {
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3.5rem 2.5rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Safety --- */
+        .safety {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .safety-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .safety-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .safety-item p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .safety-quote {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.5rem;
+            margin-top: 3rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .safety-img img {
+            width: 100%;
+            border-radius: 4px;
+            filter: grayscale(0.2) contrast(1.1);
+        }
+
+        /* --- Projects --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay h4 {
+            color: var(--white);
+            font-size: 1.25rem;
+        }
+
+        .project-overlay span {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Process --- */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-num {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 2rem;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .step:hover .step-num {
+            border-color: var(--accent);
+            background: var(--primary);
+            color: var(--accent);
+        }
+
+        .step h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Final CTA --- */
+        .final-cta {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                        url('https://i.postimg.cc/pXW3S0yf/34.jpg') center/cover fixed no-repeat;
+            padding: 150px 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Contact --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 5rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 4rem;
+            box-shadow: var(--shadow-md);
+            border-radius: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 2px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            margin-bottom: 3rem;
+        }
+
+        .info-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: var(--text-muted);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #020617;
+            color: var(--white);
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links h4 {
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.6;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.5;
+            font-size: 0.8rem;
+        }
+
+        /* --- Realistic Floating WhatsApp --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 64px;
+            height: 64px;
+            background: radial-gradient(circle at 30% 30%, #25d366 0%, #128c7e 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3), 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 1001;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+
+        .whatsapp-btn::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid #25d366;
+            animation: pulse-ring 2s infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4), 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-btn svg {
+            width: 36px;
+            height: 36px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        /* --- Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.98);
+            z-index: 2000;
+            padding: 2rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        .modal-img {
+            width: 100%;
+            border-radius: 4px;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .services-grid, .footer-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid, .safety-grid, .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            header { background: var(--primary); }
+            nav { display: none; }
+            nav.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                padding: 2rem;
+                text-align: center;
+            }
+            nav ul { flex-direction: column; gap: 1.5rem; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .services-grid, .footer-grid, .projects-grid, .process-steps { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-form { padding: 2rem; }
+            .whatsapp-btn { width: 56px; height: 56px; bottom: 20px; right: 20px; }
+            .whatsapp-btn svg { width: 30px; height: 30px; }
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                SCHEKER DOMÍNGUEZ
+                <span>CONSTRUCTORA</span>
+            </a>
+            
+            <nav id="nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#seguridad">Seguridad</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="mobile-toggle" id="mobile-toggle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </div>
+
+            <div class="header-cta">
+                <a href="#contacto" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.75rem;">Cotizar</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Estructuras seguras. Ejecución eficiente.</h1>
+                <p>Especialistas en encofrados, andamios y acero para proyectos que demandan el más alto estándar técnico y profesional.</p>
+                <div class="hero-btns">
+                    <a href="#contacto" class="btn btn-primary">Solicitar cotización</a>
+                    <a href="#proyectos" class="btn btn-outline">Ver proyectos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="nosotros">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h2>Compromiso con la Excelencia Estructural</h2>
+                    <p>En Constructora Scheker Domínguez, transformamos planos en realidades sólidas. Contamos con una sólida trayectoria apoyando al sector turístico y hotelero, especialmente en el Este del país, dejando nuestra huella en cada desarrollo.</p>
+                    <p>Nos enfocamos en tres pilares fundamentales: cumplimiento riguroso de plazos, seguridad industrial innegociable y una calidad técnica superior en el manejo de acero y sistemas de soporte.</p>
+                    <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                        <div>
+                            <h3 style="color: var(--accent); font-size: 2rem;">15+</h3>
+                            <p style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700;">Años de experiencia</p>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--accent); font-size: 2rem;">200+</h3>
+                            <p style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700;">Proyectos exitosos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image reveal">
+                    <img src="https://i.postimg.cc/DZcBdTQS/Captura-de-pantalla-19-12-2025-154634-www-instagram-com.jpg" alt="Equipo Scheker Dominguez">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services section-padding" id="servicios">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto 5rem;" class="reveal">
+                <h2 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem;">Nuestros Servicios Especializados</h2>
+                <p>Ofrecemos soluciones integrales diseñadas para optimizar los procesos de construcción en obra gris.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+                    </div>
+                    <h3>Encofrados</h3>
+                    <p>Sistemas de moldeado de alta precisión. Optimizamos el uso de materiales y garantizamos acabados de concreto que cumplen con las especificaciones más exigentes.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18M3 21h18M6 3v18M18 3v18M6 10h12M6 15h12"/></svg>
+                    </div>
+                    <h3>Andamios</h3>
+                    <p>Montaje y desmontaje de estructuras de soporte certificadas. Priorizamos la seguridad de los trabajadores y la accesibilidad total en proyectos de gran altura.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h3>Acero</h3>
+                    <p>Habilitado, armado y colocación de acero de refuerzo. Control riguroso de diámetros, espaciamientos y traslapes según normativas estructurales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="safety section-padding" id="seguridad">
+        <div class="container">
+            <div class="safety-grid">
+                <div class="safety-content reveal">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Seguridad y Calidad sin Concesiones</h2>
+                    <p style="opacity: 0.8;">La integridad física de nuestro personal y la estabilidad de las obras son nuestra mayor responsabilidad. No solo construimos estructuras; construimos confianza.</p>
+                    
+                    <div class="safety-list">
+                        <div class="safety-item">
+                            <h4>Protocolos Rigurosos</h4>
+                            <p>Análisis de riesgos diarios antes de iniciar cada jornada en obra.</p>
+                        </div>
+                        <div class="safety-item">
+                            <h4>Supervisión Técnica</h4>
+                            <p>Ingenieros residentes verificando cada fase de la ejecución.</p>
+                        </div>
+                        <div class="safety-item">
+                            <h4>Capacitación Continua</h4>
+                            <p>Entrenamiento constante en uso de EPP y trabajos en altura.</p>
+                        </div>
+                        <div class="safety-item">
+                            <h4>Normativa</h4>
+                            <p>Cumplimiento estricto de las leyes de seguridad laboral vigentes.</p>
+                        </div>
+                    </div>
+
+                    <div class="safety-quote">
+                        “La seguridad y la calidad no se negocian.”
+                    </div>
+                </div>
+                <div class="safety-img reveal">
+                    <img src="https://i.postimg.cc/SxX10H46/Captura-de-pantalla-19-12-2025-154553-www-instagram-com.jpg" alt="Seguridad en construcción">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="proyectos">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 5rem;" class="reveal">
+                <h2 style="font-size: 2.5rem; color: var(--primary);">Proyectos Destacados</h2>
+                <p>Nuestras huellas están en los proyectos más importantes del país.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-item reveal" onclick="openModal('https://i.postimg.cc/5tDVd8Ds/2.jpg', 'Torre Residencial - Fase Estructural')">
+                    <img src="https://i.postimg.cc/5tDVd8Ds/2.jpg" alt="Proyecto 1">
+                    <div class="project-overlay">
+                        <span>Residencial</span>
+                        <h4>Torre Residencial - Fase Estructural</h4>
+                    </div>
+                </div>
+                <div class="project-item reveal" onclick="openModal('https://i.postimg.cc/9FmskxzP/3.jpg', 'Plaza Comercial - Cimentación')">
+                    <img src="https://i.postimg.cc/9FmskxzP/3.jpg" alt="Proyecto 2">
+                    <div class="project-overlay">
+                        <span>Comercial</span>
+                        <h4>Plaza Comercial - Cimentación</h4>
+                    </div>
+                </div>
+                <div class="project-item reveal" onclick="openModal('https://i.postimg.cc/3wvqGVbY/Captura-de-pantalla-19-12-2025-154417-www-instagram-com.jpg', 'Nave Industrial - Encofrado')">
+                    <img src="https://i.postimg.cc/3wvqGVbY/Captura-de-pantalla-19-12-2025-154417-www-instagram-com.jpg" alt="Proyecto 3">
+                    <div class="project-overlay">
+                        <span>Industrial</span>
+                        <h4>Nave Industrial - Encofrado</h4>
+                    </div>
+                </div>
+                <div class="project-item reveal" onclick="openModal('https://i.postimg.cc/8C6Yv9nT/Captura-de-pantalla-19-12-2025-154424-www-instagram-com.jpg', 'Proyecto Hotelero - Andamios')">
+                    <img src="https://i.postimg.cc/8C6Yv9nT/Captura-de-pantalla-19-12-2025-154424-www-instagram-com.jpg" alt="Proyecto 4">
+                    <div class="project-overlay">
+                        <span>Turístico</span>
+                        <h4>Proyecto Hotelero - Andamios</h4>
+                    </div>
+                </div>
+                <div class="project-item reveal" onclick="openModal('https://i.postimg.cc/0y33bPZj/Captura-de-pantalla-19-12-2025-154427-www-instagram-com.jpg', 'Edificio Corporativo - Acero')">
+                    <img src="https://i.postimg.cc/0y33bPZj/Captura-de-pantalla-19-12-2025-154427-www-instagram-com.jpg" alt="Proyecto 5">
+                    <div class="project-overlay">
+                        <span>Corporativo</span>
+                        <h4>Edificio Corporativo - Acero</h4>
+                    </div>
+                </div>
+                <div class="project-item reveal" onclick="openModal('https://i.postimg.cc/4xMMmswd/Captura-de-pantalla-19-12-2025-154432-www-instagram-com.jpg', 'Colina Centro - Toma Aérea')">
+                    <img src="https://i.postimg.cc/4xMMmswd/Captura-de-pantalla-19-12-2025-154432-www-instagram-com.jpg" alt="Proyecto 6">
+                    <div class="project-overlay">
+                        <span>📍 Colina Centro</span>
+                        <h4>Desarrollo de Etapa Inicial</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 5rem;">
+                <h2 style="font-size: 2.5rem; color: var(--primary);">Nuestro Proceso de Trabajo</h2>
+                <p>Metodología clara para garantizar el éxito de su inversión.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <h4>Evaluación Técnica</h4>
+                    <p>Análisis exhaustivo de planos y visita técnica a obra para dimensionar el alcance real.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">02</div>
+                    <h4>Planificación</h4>
+                    <p>Elaboración de presupuesto detallado y cronograma de entregas por hitos.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">03</div>
+                    <h4>Ejecución Segura</h4>
+                    <p>Despliegue de equipo y materiales bajo estricta supervisión de ingeniería residente.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">04</div>
+                    <h4>Seguimiento</h4>
+                    <p>Controles de calidad post-entrega para asegurar la total satisfacción del cliente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2>¿Listos para iniciar su próximo proyecto?</h2>
+            <p style="margin-bottom: 3rem; font-size: 1.25rem;">Permítanos aportar la solidez técnica que su obra merece.</p>
+            <a href="#contacto" class="btn btn-primary" style="padding: 1.5rem 3.5rem; font-size: 1.1rem;">Solicitar cotización oficial</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-form reveal">
+                    <h3 style="margin-bottom: 2.5rem; font-size: 2rem;">Solicitud de Información</h3>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" placeholder="Ej. Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Empresa</label>
+                                <input type="text" placeholder="Nombre de su constructora">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" placeholder="809-000-0000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Corporativo</label>
+                                <input type="email" placeholder="info@empresa.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Servicio Requerido</label>
+                            <select required>
+                                <option value="">Seleccione un servicio</option>
+                                <option value="encofrados">Encofrados</option>
+                                <option value="andamios">Andamios</option>
+                                <option value="acero">Acero</option>
+                                <option value="integral">Proyecto Integral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensaje / Detalles del Proyecto</label>
+                            <textarea rows="5" placeholder="Describa brevemente su proyecto y necesidades..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 4px;">Enviar Solicitud</button>
+                    </form>
+                </div>
+
+                <div class="contact-info reveal">
+                    <div class="info-card">
+                        <h3 style="margin-bottom: 2rem;">Contacto Directo</h3>
+                        <div class="info-box">
+                            <h4>Correo Oficial</h4>
+                            <p>info@constructorasd.com</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Teléfono y Oficina</h4>
+                            <p>+1 (809) 123-4567</p>
+                            <p>Santo Domingo, República Dominicana</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Horario de Atención</h4>
+                            <p>Lun - Vie: 8:00 AM - 6:00 PM</p>
+                            <p>Sáb: 9:00 AM - 1:00 PM</p>
+                        </div>
+                        <p style="margin-top: 2rem; color: var(--accent); font-weight: 700; font-size: 0.9rem;">
+                            “En #SchekerDominguez trabajamos para cumplir tus sueños que se convierten en nuestras metas”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        SCHEKER DOMÍNGUEZ
+                        <span>CONSTRUCTORA</span>
+                    </a>
+                    <p>Especialistas en servicios de encofrados, andamios y acero comprometidos en brindar calidad, eficiencia y seguridad en cada proyecto.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#proyectos">Proyectos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#servicios">Encofrados</a></li>
+                        <li><a href="#servicios">Andamios</a></li>
+                        <li><a href="#servicios">Acero</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Seguridad Industrial</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Constructora Scheker Domínguez. Todos los derechos reservados.</p>
+                <p>Desde el Oeste al Este y Norte a Sur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Realistic WhatsApp Button -->
+    <a href="https://wa.me/18091234567" class="whatsapp-btn" target="_blank" aria-label="Chatear por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0C7.16344 0 0 7.16344 0 16C0 19.1415 0.903875 22.071 2.45931 24.549L0.273187 30.7042C0.0863125 31.229 0.584125 31.727 1.10894 31.5402L7.38206 29.3088C9.84544 30.9859 12.8052 32 16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0Z" fill="none"/>
+            <path d="M16.1428 2.65308C8.77663 2.65308 2.78441 8.64531 2.78441 16.0115C2.78441 18.675 3.56391 21.2384 5.04419 23.4158L3.43906 27.9318L8.10656 26.3533C10.2974 27.8188 12.8996 28.5878 15.6171 28.5878H15.626C22.9922 28.5878 28.9844 22.5956 28.9844 15.2294C28.9844 7.86319 22.9922 2.65308 16.1428 2.65308ZM12.1818 9.38794C12.4286 9.38794 12.6754 9.39706 12.867 9.40619C13.1138 9.41531 13.3698 9.42444 13.6258 9.99119C13.9184 10.6312 14.6314 12.3862 14.7229 12.5692C14.8144 12.7522 14.9059 12.9808 14.7871 13.2186C14.6683 13.4563 14.5678 13.5752 14.3848 13.7854C14.2019 13.9957 14.0282 14.1511 13.8453 14.3706C13.6808 14.5536 13.4888 14.7548 13.7082 15.1296C13.9276 15.5044 14.6862 16.7384 15.7924 17.7258C17.2185 18.9966 18.3887 19.408 18.791 19.6092C19.1932 19.8103 19.431 19.7828 19.6504 19.5268C19.8698 19.2709 20.592 18.4208 20.8571 18.0461C21.1222 17.6713 21.3873 17.7262 21.753 17.8633C22.1187 18.0005 24.0751 18.9604 24.4774 19.1616C24.8796 19.3627 25.1448 19.4632 25.2453 19.6371C25.3459 19.811 25.3459 20.6519 24.9711 21.7123C24.5963 22.7727 22.8136 23.7508 21.9635 23.888C21.1864 24.016 20.1717 24.1166 16.9994 22.8643C12.9404 21.2647 10.3168 17.1132 10.1157 16.8481C9.91456 16.5829 8.44269 14.6265 8.44269 12.6062C8.44269 10.5859 9.48481 9.60781 9.91456 9.17806C10.3443 8.74831 10.7923 8.65688 11.167 8.65688C11.3956 8.65688 11.6059 8.65688 11.7888 8.66601C12.0174 8.67513 12.1818 8.65688 12.1818 9.38794Z" fill="white"/>
+        </svg>
+    </a>
+
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <h4 id="modalTitle" style="color: white; margin-top: 1rem; text-align: center;"></h4>
+        </div>
+    </div>
+
+    <script>
+        // Header Transition
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Scroll Reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal Logic
+        function openModal(imgSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            modalImg.src = imgSrc;
+            modalTitle.innerText = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form Simulation
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Enviando Solicitud...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerText = 'Solicitud Enviada con Éxito';
+                btn.style.backgroundColor = '#22c55e';
+                contactForm.reset();
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.backgroundColor = '';
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+
+        // Close nav on click (mobile)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
